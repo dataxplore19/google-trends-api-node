@@ -2,6 +2,13 @@
 
 Updates to the [Google Trends Scraper](https://apify.com/data_xplorer/google-trends-fast-scraper?fpr=6vi1cs) Actor used by this repository. Click **Watch > Custom > Releases** at the top of the page to be notified of new ones.
 
+## Actor v2.14 (2026-12-01)
+
+- New: related queries for any keyword. Add `"fetchRelatedQueries": true` to the input and each result gets `related_queries`, with the top related searches and the rising ones, including Google's growth figure (`+3,050%`) and **Breakout** searches. Same result, same price.
+- New: departments and metro areas. With a country selected, `"fetchRegionalData": true` now also returns `department_data`: departments in France, metro areas in the US, sub-regions elsewhere.
+- More complete results: when Google refuses a request, the Actor retries it from a new IP. If one part still cannot be retrieved, the rest of the result is kept and the `error` field says which part is missing.
+- This repository's scripts are unchanged and keep working.
+
 ## Actor v2.13 (2026-11-18)
 
 - New Server mode: call the Actor over HTTP and get the results directly in the response, without starting a run or reading a dataset. `GET https://data-xplorer--google-trends-fast-scraper.apify.actor/keyword?keyword=bitcoin&geo=US` or `/trending?trendingSearchesCountry=FR`, with your Apify token in the `Authorization: Bearer` header. Same fields and same results as a run.
